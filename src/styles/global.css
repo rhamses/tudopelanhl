@@ -286,6 +286,41 @@ th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; colo
 td { font-variant-numeric: tabular-nums; }
 .table-wrap { overflow-x: auto; margin: 0.5rem 0 1.75rem; box-shadow: none; }
 
+.team-arena {
+  position: relative;
+  margin: 1.1rem 0 0.35rem;
+}
+.team-arena > img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+.team-cups {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.35rem 0.55rem 0.3rem 0.4rem;
+  background: rgba(10, 10, 10, 0.78);
+  color: #fff;
+}
+.team-cups img {
+  width: 28px;
+  height: 42px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: screen;
+}
+.team-cups span {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .team-hero {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -684,4 +719,8 @@ td { font-variant-numeric: tabular-nums; }
   .score-strip-inner { width: calc(100% - 0.5rem); }
   .score-strip-date { padding-left: 0.7rem; }
   .score-cell { flex-basis: 124px; }
+  .team-arena > img { height: 210px; }
+  .team-cups { right: 0.5rem; bottom: 0.5rem; }
+  .team-cups img { width: 22px; height: 34px; }
+  .team-cups span { font-size: 1.5rem; }
 }

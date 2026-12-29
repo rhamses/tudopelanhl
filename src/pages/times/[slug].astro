@@ -29,6 +29,14 @@ const affiliates = team.affiliates
   .filter((affiliate) => affiliate !== undefined);
 ---
 <Base title={team.name}>
+  <section class="team-arena">
+    <img src={team.arenaExterior} alt={team.arenaExteriorAlt} width="1120" height="630" />
+    <p class="team-cups" aria-label={`${team.cups} Copas Stanley fictícias`}>
+      <img src="/brand/stanley-cup.jpg" alt="" width="36" height="52" />
+      <span>{team.cups}</span>
+    </p>
+  </section>
+
   <section class="page-head">
     <p class="kicker">{leagueName(team.league)} · {division.name} · Conferência {division.conference}</p>
   </section>
