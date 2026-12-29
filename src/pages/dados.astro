@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Dados">
+  <section class="page-head">
+    <p class="kicker">Classificação e líderes</p>
+    <h1>Dados</h1>
+    <p class="lead">Tabelas fictícias por divisão. Os filtros abaixo pedem o recorte via HTMX.</p>
+    <p class="banner">Números inventados para mostrar a estrutura. Sem estatística real.</p>
+  </section>
+
+  <div class="filters" x-data="{ liga: 'nhl', visao: 'classificacao' }">
+    <button class="tab active" type="button" data-liga="nhl" @click="liga = 'nhl'; $el.parentElement.querySelectorAll('[data-liga]').forEach(b => b.classList.remove('active')); $el.classList.add('active')" hx-get="/partials/dados?liga=nhl&visao=classificacao" :hx-get="`/partials/dados?liga=nhl&visao=${visao}`" hx-target="#painel-dados">NHL</button>
+    <button class="tab" type="button" data-liga="ahl" @click="liga = 'ahl'; visao = 'classificacao'; $el.parentElement.querySelectorAll('[data-liga]').forEach(b => b.classList.remove('active')); $el.classList.add('active')" hx-get="/partials/dados?liga=ahl&visao=classificacao" hx-target="#painel-dados">AHL</button>
+    <button class="tab" type="button" data-liga="echl" @click="liga = 'echl'; visao = 'classificacao'; $el.parentElement.querySelectorAll('[data-liga]').forEach(b => b.classList.remove('active')); $el.classList.add('active')" hx-get="/partials/dados?liga=echl&visao=classificacao" hx-target="#painel-dados">ECHL</button>
+    <button class="tab active" type="button" data-visao="classificacao" @click="visao = 'classificacao'; $el.parentElement.querySelectorAll('[data-visao]').forEach(b => b.classList.remove('active')); $el.classList.add('active')" :hx-get="`/partials/dados?liga=${liga}&visao=classificacao`" hx-target="#painel-dados">Classificação</button>
+    <button class="tab" type="button" data-visao="lideres" @click="visao = 'lideres'; $el.parentElement.querySelectorAll('[data-visao]').forEach(b => b.classList.remove('active')); $el.classList.add('active')" :hx-get="`/partials/dados?liga=${liga}&visao=lideres`" hx-target="#painel-dados">Líderes</button>
+  </div>
+
+  <div id="painel-dados" hx-get="/partials/dados?liga=nhl&visao=classificacao" hx-trigger="load" hx-swap="innerHTML">
+    <p class="muted">Carregando classificação…</p>
+  </div>
+</Base>

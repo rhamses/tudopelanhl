@@ -1,0 +1,93 @@
+---
+import Base from "../layouts/Base.astro";
+import HomeGameCard from "../components/HomeGameCard.astro";
+import RecapStories from "../components/RecapStories.astro";
+import ScoreStrip from "../components/ScoreStrip.astro";
+import { games, homeLead, homeStories, homeVideos, roundNotes } from "../data/mock";
+---
+<Base title="Rodada">
+  <ScoreStrip slot="below-header" />
+  <div class="home-mag">
+    <p class="banner mag-banner">Mockup com dados fictícios. Fotos e vídeos são placeholders. Nenhum número aqui vem da NHL, da AHL ou da ECHL.</p>
+
+    <a class="mag-cover" href={homeLead.href}>
+      <img src={homeLead.image} alt={homeLead.imageAlt} width="1120" height="630" />
+      <div class="mag-cover-copy">
+        <p class="kicker">{homeLead.kicker}</p>
+        <h1>{homeLead.title}</h1>
+        <p class="mag-dek">{homeLead.dek}</p>
+        <p class="mag-cover-meta">
+          <span class="score">{homeLead.score}</span>
+          <span>{homeLead.meta}</span>
+        </p>
+      </div>
+    </a>
+
+    <RecapStories />
+
+    <section class="mag-block">
+      <p class="kicker">Nesta rodada</p>
+      <h2 class="mag-heading">O que está em jogo</h2>
+      <div class="mag-grid">
+        {homeStories.map((story) => (
+          <a class="mag-story" href={story.href}>
+            <img src={story.image} alt={story.imageAlt} width="540" height="360" />
+            <p class="kicker">{story.kicker}</p>
+            <h3>{story.title}</h3>
+            <p class="muted">{story.dek}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mag-block">
+      <p class="kicker">Vídeo</p>
+      <h2 class="mag-heading">Assistir agora</h2>
+      <div class="mag-videos">
+        {homeVideos.map((video) => (
+          <article class="mag-video" x-data="{ playing: false }">
+            <button class="mag-video-stage" type="button" @click="playing = true" aria-label={`Reproduzir mock: ${video.title}`}>
+              <img src={video.image} alt={video.imageAlt} width="640" height="360" />
+              <span class="play-btn" aria-hidden="true">▶</span>
+              <span class="mock-tag">Mock · {video.duration}</span>
+            </button>
+            <p class="kicker">{video.kind}</p>
+            <h3><a href={video.href}>{video.title}</a></h3>
+            <p class="muted" x-show="!playing">Placeholder de vídeo. Toque em play para marcar o clipe como aberto.</p>
+            <p class="muted" x-show="playing" x-cloak>Mock em reprodução. Este bloco não carrega um vídeo real.</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mag-block">
+      <p class="kicker">Rodada atual</p>
+      <h2 class="mag-heading">Jogos de hoje</h2>
+      <p class="lead">Horário de Brasília. Placar quando o jogo acabou ou está ao vivo; hora de início quando ainda não começou.</p>
+
+      <div class="filters" x-data>
+        <button class="active" type="button" hx-get="/partials/rodada?liga=todas" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">Todas</button>
+        <button type="button" hx-get="/partials/rodada?liga=nhl" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">NHL</button>
+        <button type="button" hx-get="/partials/rodada?liga=ahl" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">AHL</button>
+        <button type="button" hx-get="/partials/rodada?liga=echl" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">ECHL</button>
+      </div>
+
+      <section id="lista-jogos" class="home-games">
+        {games.map((game) => <HomeGameCard game={game} />)}
+      </section>
+    </section>
+
+    <section class="mag-block">
+      <p class="kicker">Nesta rodada</p>
+      <h2 class="mag-heading">O que aconteceu</h2>
+      <div class="notes mag-notes">
+        {roundNotes.map((note) => (
+          <a class="note" href={note.href}>
+            <strong>{note.title}</strong>
+            <div class="muted">{note.body}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

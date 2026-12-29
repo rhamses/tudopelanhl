@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { divisions } from "../../data/mock";
+const list = divisions.filter((d) => d.league === "nhl");
+---
+<Base title="NHL">
+  <section class="page-head">
+    <p class="kicker">NHL</p>
+    <h1>Divisões</h1>
+    <p class="lead">A conferência aparece dentro da divisão, não como porta de entrada.</p>
+  </section>
+  <section class="grid-cards">
+    {list.map((division) => (
+      <a class="card" href={`/nhl/${division.slug}`}>
+        <p class="kicker">Conferência {division.conference}</p>
+        <h2>{division.name}</h2>
+        <p class="muted">Ver times e recorde fictício.</p>
+      </a>
+    ))}
+  </section>
+</Base>

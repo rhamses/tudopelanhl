@@ -1,0 +1,13 @@
+---
+import { searchAll } from "../../data/mock";
+
+const q = Astro.url.searchParams.get("q") ?? "";
+const hits = searchAll(q);
+---
+{hits.length === 0 && q.trim() !== "" && <div class="muted" style="padding:12px">Nada encontrado no mockup.</div>}
+{hits.map((hit) => (
+  <a href={hit.href}>
+    <span>{hit.label}</span>
+    <small>{hit.kind}</small>
+  </a>
+))}

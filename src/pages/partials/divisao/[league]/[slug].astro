@@ -1,0 +1,11 @@
+---
+import { divisionBy, recordLabel, teamsInDivision, type LeagueId } from "../../../../data/mock";
+
+const league = Astro.params.league as LeagueId;
+const slug = Astro.params.slug ?? "";
+const division = divisionBy(league, slug);
+const list = division ? teamsInDivision(league, slug) : [];
+---
+{list.map((team) => (
+  <a href={`/times/${team.slug}`}>{team.name} · {recordLabel(team)}</a>
+))}

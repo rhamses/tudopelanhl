@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { awards } from "../data/mock";
+---
+<Base title="Prêmios">
+  <section class="page-head">
+    <p class="kicker">Rodapé</p>
+    <h1>Prêmios</h1>
+    <p class="lead">Troféus fictícios do mockup.</p>
+  </section>
+  <section class="grid-cards">
+    {awards.map((award) => (
+      <article class="card">
+        <h2>{award.name}</h2>
+        <p class="muted">{award.note}</p>
+      </article>
+    ))}
+  </section>
+</Base>

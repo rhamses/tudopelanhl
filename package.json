@@ -1,0 +1,24 @@
+{
+  "name": "tudo-pela-nhl",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "start": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/node": "^11.2.3",
+    "alpinejs": "^3.17.6",
+    "astro": "^7.5.4",
+    "htmx.org": "^2.0.11",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/alpinejs": "^3.17.0"
+  }
+}

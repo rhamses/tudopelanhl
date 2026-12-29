@@ -1,0 +1,34 @@
+---
+import { teamBySlug, type Game } from "../data/mock";
+
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+const home = teamBySlug(game.home)!;
+const away = teamBySlug(game.away)!;
+const score =
+  game.homeScore === null || game.awayScore === null
+    ? game.timeBrasilia
+    : `${game.awayScore}–${game.homeScore}`;
+---
+<a class="game-card" href={`/jogos/${game.id}`}>
+  <div class="game-meta">
+    {game.league.toUpperCase()} · {game.arena} · {game.timeBrasilia} (Brasília)
+    {game.status === "ao-vivo" && <span class="pill live"> · Ao vivo {game.period}</span>}
+    {game.status === "final" && <span class="pill final"> · Final</span>}
+    {game.status === "agendado" && <span class="pill"> · Agendado</span>}
+  </div>
+  <div class="score-row">
+    <div class="team-chip away">
+      <span>{away.name}</span>
+      <span class="badge">{away.short}</span>
+    </div>
+    <div class="score">{score}</div>
+    <div class="team-chip">
+      <span class="badge">{home.short}</span>
+      <span>{home.name}</span>
+    </div>
+  </div>
+  {game.lineup && <div class="muted">Formação disponível na página do jogo e do time.</div>}
+</a>

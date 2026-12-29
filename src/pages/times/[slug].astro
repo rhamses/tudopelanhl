@@ -1,0 +1,139 @@
+---
+import Base from "../../layouts/Base.astro";
+import GameCard from "../../components/GameCard.astro";
+import {
+  divisionBy,
+  divisionPlace,
+  gamesForTeam,
+  leagueName,
+  playerBySlug,
+  plusMinusLabel,
+  recordLabel,
+  teamBySlug,
+} from "../../data/mock";
+
+const team = teamBySlug(Astro.params.slug ?? "");
+if (!team) {
+  return Astro.redirect("/");
+}
+const division = divisionBy(team.league, team.division)!;
+const place = divisionPlace(team);
+const recent = gamesForTeam(team.slug);
+const lineup = team.lineup.map((line) => ({
+  group: line.group,
+  players: line.players.map((slug) => playerBySlug(slug)).filter((player) => player !== undefined),
+}));
+const leaders = team.leaders.map((row) => ({
+  ...row,
+  person: playerBySlug(row.player),
+}));
+const affiliates = team.affiliates
+  .map((slug) => teamBySlug(slug))
+  .filter((affiliate) => affiliate !== undefined);
+---
+<Base title={team.name}>
+  <section class="team-arena">
+    <img src={team.arenaExterior} alt={team.arenaExteriorAlt} width="1120" height="630" />
+    <p class="team-cups" aria-label={`${team.cups} Copas Stanley fictícias`}>
+      <img src="/brand/stanley-cup.jpg" alt="" width="36" height="52" />
+      <span>{team.cups}</span>
+    </p>
+  </section>
+
+  <section class="page-head">
+    <p class="kicker">{leagueName(team.league)} · {division.name} · Conferência {division.conference}</p>
+  </section>
+
+  <section class="team-hero" style={`--team:${team.color}`}>
+    <div class="crest" style={`background:${team.color}`}>{team.short}</div>
+    <div>
+      <h1>{team.name}</h1>
+      <p>{team.city} · {team.arena}</p>
+      <p class="muted">Fundado em {team.founded} · Divisão {division.name}</p>
+      <p class="record-line">{recordLabel(team)} · {team.record.pts} Pts</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Temporada corrente</p>
+    <h2>Overall</h2>
+    <p class="muted">Posição na divisão {division.name}. Números fictícios deste mockup.</p>
+    <div class="stat-row overall-row">
+      <div class="stat"><span class="muted">Posição</span><b>{place}º</b></div>
+      <div class="stat"><span class="muted">Pontos</span><b>{team.record.pts}</b></div>
+      <div class="stat"><span class="muted">Plus/minus</span><b>{plusMinusLabel(team)}</b></div>
+      <div class="stat"><span class="muted">Jogos</span><b>{team.record.gp}</b></div>
+      <div class="stat"><span class="muted">Vitórias</span><b>{team.record.w}</b></div>
+      <div class="stat"><span class="muted">Derrotas</span><b>{team.record.l}</b></div>
+      <div class="stat"><span class="muted">PRO/shootout</span><b>{team.record.otl}</b></div>
+      <div class="stat"><span class="muted">Gols pró</span><b>{team.record.gf}</b></div>
+      <div class="stat"><span class="muted">Gols contra</span><b>{team.record.ga}</b></div>
+      <div class="stat"><span class="muted">V-D-PRO</span><b>{recordLabel(team)}</b></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Formação atual</h2>
+    <div class="lineup">
+      {lineup.map((line) => (
+        <article>
+          <strong>{line.group}</strong>
+          <div>
+            {line.players.map((player) => (
+              <a href={`/jogadores/${player.slug}`}>{player.number} {player.name}</a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Recordes da franquia</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          {team.franchiseRecords.map((row) => (
+            <tr><th>{row.label}</th><td>{row.value}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3>Maiores recordistas</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Marca</th><th>Jogador</th><th>Valor</th></tr></thead>
+        <tbody>
+          {leaders.map((row) => (
+            <tr>
+              <td>{row.label}</td>
+              <td>{row.person ? <a href={`/jogadores/${row.person.slug}`}>{row.person.name}</a> : row.player}</td>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Afiliados</h2>
+    {team.affiliates.length === 0 && <p class="muted">Este clube fictício não tem afiliado neste mockup.</p>}
+    <div class="grid-cards">
+      {affiliates.map((affiliate) => (
+        <a class="card" href={`/times/${affiliate.slug}`}>
+          <p class="kicker">{leagueName(affiliate.league)}</p>
+          <h3>{affiliate.name}</h3>
+          <p class="muted">{affiliate.city}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Jogos recentes</h2>
+    <div class="grid-games">
+      {recent.map((game) => <GameCard game={game} />)}
+    </div>
+  </section>
+</Base>
