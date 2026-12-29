@@ -13,6 +13,8 @@ npm run dev
 
 O servidor de desenvolvimento sobe em `http://127.0.0.1:4321`.
 
+O visual combina o layout editorial do site local (fundo pedra, serif, listas finas) com a marca pública: mascote de puck, wordmark horizontal e malha no cabeçalho.
+
 ## Mapa
 
 - `/` rodada

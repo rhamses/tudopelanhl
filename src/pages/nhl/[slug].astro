@@ -17,7 +17,7 @@ const list = teamsInDivision("nhl", slug);
   </section>
   <section class="grid-cards">
     {list.map((team) => (
-      <a class="card" href={`/times/${team.slug}`}>
+      <a class="card" href={`/times/${team.slug}`} style={`--team:${team.color}`}>
         <p class="kicker">{team.city}</p>
         <h2>{team.name}</h2>
         <p>Recorde {recordLabel(team)} · {team.record.pts} pts</p>

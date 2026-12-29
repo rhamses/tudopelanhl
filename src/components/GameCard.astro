@@ -10,23 +10,23 @@ const away = teamBySlug(game.away)!;
 const score =
   game.homeScore === null || game.awayScore === null
     ? game.timeBrasilia
-    : `${game.awayScore} × ${game.homeScore}`;
+    : `${game.awayScore}–${game.homeScore}`;
 ---
-<a class="card game-card" href={`/jogos/${game.id}`}>
+<a class="game-card" href={`/jogos/${game.id}`}>
   <div class="game-meta">
     {game.league.toUpperCase()} · {game.arena} · {game.timeBrasilia} (Brasília)
-    {game.status === "ao-vivo" && <span class="pill live">Ao vivo {game.period}</span>}
-    {game.status === "final" && <span class="pill final">Final</span>}
-    {game.status === "agendado" && <span class="pill">Agendado</span>}
+    {game.status === "ao-vivo" && <span class="pill live"> · Ao vivo {game.period}</span>}
+    {game.status === "final" && <span class="pill final"> · Final</span>}
+    {game.status === "agendado" && <span class="pill"> · Agendado</span>}
   </div>
   <div class="score-row">
     <div class="team-chip away">
       <span>{away.name}</span>
-      <span class="badge" style={`background:${away.color}`}>{away.short}</span>
+      <span class="badge">{away.short}</span>
     </div>
     <div class="score">{score}</div>
     <div class="team-chip">
-      <span class="badge" style={`background:${home.color}`}>{home.short}</span>
+      <span class="badge">{home.short}</span>
       <span>{home.name}</span>
     </div>
   </div>

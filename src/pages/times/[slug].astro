@@ -33,12 +33,13 @@ const affiliates = team.affiliates
     <p class="kicker">{leagueName(team.league)} · {division.name} · Conferência {division.conference}</p>
   </section>
 
-  <section class="team-hero">
+  <section class="team-hero" style={`--team:${team.color}`}>
     <div class="crest" style={`background:${team.color}`}>{team.short}</div>
     <div>
       <h1>{team.name}</h1>
       <p>{team.city} · {team.arena}</p>
       <p class="muted">Fundado em {team.founded} · Divisão {division.name}</p>
+      <p class="record-line">{recordLabel(team)} · {team.record.pts} Pts</p>
     </div>
   </section>
 
