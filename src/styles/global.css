@@ -356,6 +356,8 @@ td { font-variant-numeric: tabular-nums; }
   font-size: 1.05rem;
   font-weight: 500;
 }
+.overall-row { gap: 1.15rem 1.6rem; }
+.overall-row .stat { min-width: 5.4rem; }
 .section { margin: 1.75rem 0; }
 .lineup article { padding: 0.7rem 0; }
 .lineup a { margin-right: 0.85rem; color: var(--accent); }
@@ -723,4 +725,6 @@ td { font-variant-numeric: tabular-nums; }
   .team-cups { right: 0.5rem; bottom: 0.5rem; }
   .team-cups img { width: 22px; height: 34px; }
   .team-cups span { font-size: 1.5rem; }
+  .overall-row { gap: 0.9rem 1.1rem; }
+  .overall-row .stat { min-width: 4.6rem; }
 }

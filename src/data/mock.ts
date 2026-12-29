@@ -20,7 +20,7 @@ export type Team = {
   league: LeagueId;
   division: string;
   color: string;
-  record: { gp: number; w: number; l: number; otl: number; pts: number };
+  record: { gp: number; w: number; l: number; otl: number; pts: number; gf: number; ga: number };
   lineup: { group: string; players: string[] }[];
   franchiseRecords: { label: string; value: string }[];
   leaders: { label: string; player: string; value: string }[];
@@ -98,7 +98,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "atlantica",
     color: "#1d4e89",
-    record: { gp: 28, w: 17, l: 8, otl: 3, pts: 37 },
+    record: { gp: 28, w: 17, l: 8, otl: 3, pts: 37, gf: 92, ga: 74 },
     lineup: [
       { group: "Ataque 1", players: ["rafael-norte", "caio-lumen", "ivo-marinho"] },
       { group: "Ataque 2", players: ["teo-vale"] },
@@ -130,7 +130,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "atlantica",
     color: "#7a1f2b",
-    record: { gp: 28, w: 14, l: 11, otl: 3, pts: 31 },
+    record: { gp: 28, w: 14, l: 11, otl: 3, pts: 31, gf: 81, ga: 86 },
     lineup: [
       { group: "Ataque 1", players: ["lia-crista"] },
       { group: "Defesa", players: ["otto-pico"] },
@@ -159,7 +159,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "metropolitana",
     color: "#c9a227",
-    record: { gp: 27, w: 16, l: 9, otl: 2, pts: 34 },
+    record: { gp: 27, w: 16, l: 9, otl: 2, pts: 34, gf: 88, ga: 79 },
     lineup: [
       { group: "Ataque 1", players: ["hugo-faisca"] },
       { group: "Defesa", players: ["vera-trilho"] },
@@ -188,7 +188,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "metropolitana",
     color: "#2b2b2b",
-    record: { gp: 28, w: 12, l: 13, otl: 3, pts: 27 },
+    record: { gp: 28, w: 12, l: 13, otl: 3, pts: 27, gf: 76, ga: 84 },
     lineup: [
       { group: "Ataque 1", players: ["dora-margem"] },
       { group: "Goleiros", players: ["rui-ponte"] },
@@ -210,7 +210,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "central",
     color: "#0f6b4c",
-    record: { gp: 28, w: 18, l: 7, otl: 3, pts: 39 },
+    record: { gp: 28, w: 18, l: 7, otl: 3, pts: 39, gf: 95, ga: 70 },
     lineup: [
       { group: "Ataque 1", players: ["sofia-vento"] },
       { group: "Defesa", players: ["nelio-campo"] },
@@ -239,7 +239,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "central",
     color: "#8a5a12",
-    record: { gp: 27, w: 11, l: 12, otl: 4, pts: 26 },
+    record: { gp: 27, w: 11, l: 12, otl: 4, pts: 26, gf: 74, ga: 88 },
     lineup: [
       { group: "Ataque 1", players: ["gil-veio"] },
       { group: "Goleiros", players: ["ana-poco"] },
@@ -261,7 +261,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "pacifica",
     color: "#0e7490",
-    record: { gp: 28, w: 15, l: 10, otl: 3, pts: 33 },
+    record: { gp: 28, w: 15, l: 10, otl: 3, pts: 33, gf: 85, ga: 80 },
     lineup: [
       { group: "Ataque 1", players: ["luna-mare"] },
       { group: "Defesa", players: ["pietro-sal"] },
@@ -284,7 +284,7 @@ export const teams: Team[] = [
     league: "nhl",
     division: "pacifica",
     color: "#b42318",
-    record: { gp: 28, w: 13, l: 12, otl: 3, pts: 29 },
+    record: { gp: 28, w: 13, l: 12, otl: 3, pts: 29, gf: 79, ga: 83 },
     lineup: [
       { group: "Ataque 1", players: ["noa-lava"] },
       { group: "Goleiros", players: ["tito-cinza"] },
@@ -306,7 +306,7 @@ export const teams: Team[] = [
     league: "ahl",
     division: "atlantic",
     color: "#3b6ea5",
-    record: { gp: 26, w: 15, l: 8, otl: 3, pts: 33 },
+    record: { gp: 26, w: 15, l: 8, otl: 3, pts: 33, gf: 78, ga: 69 },
     lineup: [
       { group: "Ataque 1", players: ["caio-lumen"] },
       { group: "Goleiros", players: ["nina-farol"] },
@@ -328,7 +328,7 @@ export const teams: Team[] = [
     league: "ahl",
     division: "north",
     color: "#9b3040",
-    record: { gp: 25, w: 12, l: 10, otl: 3, pts: 27 },
+    record: { gp: 25, w: 12, l: 10, otl: 3, pts: 27, gf: 70, ga: 73 },
     lineup: [{ group: "Ataque 1", players: ["lia-crista"] }],
     franchiseRecords: [{ label: "Mais pontos numa temporada", value: "79 (fictício)" }],
     leaders: [{ label: "Pontos na carreira no clube", player: "lia-crista", value: "64" }],
@@ -347,7 +347,7 @@ export const teams: Team[] = [
     league: "ahl",
     division: "central",
     color: "#d4a017",
-    record: { gp: 26, w: 14, l: 9, otl: 3, pts: 31 },
+    record: { gp: 26, w: 14, l: 9, otl: 3, pts: 31, gf: 75, ga: 71 },
     lineup: [{ group: "Ataque 1", players: ["hugo-faisca"] }],
     franchiseRecords: [{ label: "Mais gols numa temporada", value: "38 (fictício)" }],
     leaders: [{ label: "Gols na carreira no clube", player: "hugo-faisca", value: "41" }],
@@ -366,7 +366,7 @@ export const teams: Team[] = [
     league: "ahl",
     division: "pacific",
     color: "#155e75",
-    record: { gp: 26, w: 13, l: 11, otl: 2, pts: 28 },
+    record: { gp: 26, w: 13, l: 11, otl: 2, pts: 28, gf: 72, ga: 74 },
     lineup: [{ group: "Ataque 1", players: ["luna-mare"] }],
     franchiseRecords: [{ label: "Mais assistências numa temporada", value: "44 (fictício)" }],
     leaders: [{ label: "Pontos na carreira no clube", player: "luna-mare", value: "71" }],
@@ -385,7 +385,7 @@ export const teams: Team[] = [
     league: "echl",
     division: "north",
     color: "#4c6a8a",
-    record: { gp: 24, w: 13, l: 8, otl: 3, pts: 29 },
+    record: { gp: 24, w: 13, l: 8, otl: 3, pts: 29, gf: 71, ga: 66 },
     lineup: [{ group: "Ataque 1", players: ["teo-vale"] }],
     franchiseRecords: [{ label: "Mais vitórias numa temporada", value: "36 (fictício)" }],
     leaders: [{ label: "Pontos na carreira no clube", player: "teo-vale", value: "52" }],
@@ -404,7 +404,7 @@ export const teams: Team[] = [
     league: "echl",
     division: "south",
     color: "#1e3a5f",
-    record: { gp: 24, w: 10, l: 11, otl: 3, pts: 23 },
+    record: { gp: 24, w: 10, l: 11, otl: 3, pts: 23, gf: 62, ga: 70 },
     lineup: [{ group: "Goleiros", players: ["rui-ponte"] }],
     franchiseRecords: [{ label: "Menos gols sofridos", value: "112 (fictício)" }],
     leaders: [{ label: "Jogos na carreira no clube", player: "rui-ponte", value: "70" }],
@@ -423,7 +423,7 @@ export const teams: Team[] = [
     league: "echl",
     division: "central",
     color: "#3f7d5a",
-    record: { gp: 25, w: 14, l: 9, otl: 2, pts: 30 },
+    record: { gp: 25, w: 14, l: 9, otl: 2, pts: 30, gf: 74, ga: 68 },
     lineup: [{ group: "Defesa", players: ["nelio-campo"] }],
     franchiseRecords: [{ label: "Mais pontos de um defensor", value: "41 (fictício)" }],
     leaders: [{ label: "Pontos na carreira no clube", player: "nelio-campo", value: "39" }],
@@ -442,7 +442,7 @@ export const teams: Team[] = [
     league: "echl",
     division: "mountain",
     color: "#0f766e",
-    record: { gp: 24, w: 11, l: 10, otl: 3, pts: 25 },
+    record: { gp: 24, w: 11, l: 10, otl: 3, pts: 25, gf: 65, ga: 69 },
     lineup: [{ group: "Ataque 1", players: ["pietro-sal"] }],
     franchiseRecords: [{ label: "Mais gols numa temporada", value: "33 (fictício)" }],
     leaders: [{ label: "Gols na carreira no clube", player: "pietro-sal", value: "28" }],
@@ -1115,6 +1115,20 @@ export function gamesForTeam(slug: string) {
 
 export function recordLabel(team: Team) {
   return `${team.record.w}-${team.record.l}-${team.record.otl}`;
+}
+
+export function plusMinus(team: Team) {
+  return team.record.gf - team.record.ga;
+}
+
+export function plusMinusLabel(team: Team) {
+  const value = plusMinus(team);
+  return value > 0 ? `+${value}` : `${value}`;
+}
+
+export function divisionPlace(team: Team) {
+  const ranked = teamsInDivision(team.league, team.division);
+  return ranked.findIndex((row) => row.slug === team.slug) + 1;
 }
 
 export function leagueName(id: LeagueId) {

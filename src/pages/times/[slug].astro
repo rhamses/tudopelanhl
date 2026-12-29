@@ -3,9 +3,11 @@ import Base from "../../layouts/Base.astro";
 import GameCard from "../../components/GameCard.astro";
 import {
   divisionBy,
+  divisionPlace,
   gamesForTeam,
   leagueName,
   playerBySlug,
+  plusMinusLabel,
   recordLabel,
   teamBySlug,
 } from "../../data/mock";
@@ -15,6 +17,7 @@ if (!team) {
   return Astro.redirect("/");
 }
 const division = divisionBy(team.league, team.division)!;
+const place = divisionPlace(team);
 const recent = gamesForTeam(team.slug);
 const lineup = team.lineup.map((line) => ({
   group: line.group,
@@ -52,11 +55,20 @@ const affiliates = team.affiliates
   </section>
 
   <section class="section">
-    <h2>Recorde da temporada</h2>
-    <div class="stat-row">
-      <div class="stat"><span class="muted">Jogos</span><b>{team.record.gp}</b></div>
-      <div class="stat"><span class="muted">V-D-PRO</span><b>{recordLabel(team)}</b></div>
+    <p class="kicker">Temporada corrente</p>
+    <h2>Overall</h2>
+    <p class="muted">Posição na divisão {division.name}. Números fictícios deste mockup.</p>
+    <div class="stat-row overall-row">
+      <div class="stat"><span class="muted">Posição</span><b>{place}º</b></div>
       <div class="stat"><span class="muted">Pontos</span><b>{team.record.pts}</b></div>
+      <div class="stat"><span class="muted">Plus/minus</span><b>{plusMinusLabel(team)}</b></div>
+      <div class="stat"><span class="muted">Jogos</span><b>{team.record.gp}</b></div>
+      <div class="stat"><span class="muted">Vitórias</span><b>{team.record.w}</b></div>
+      <div class="stat"><span class="muted">Derrotas</span><b>{team.record.l}</b></div>
+      <div class="stat"><span class="muted">PRO/shootout</span><b>{team.record.otl}</b></div>
+      <div class="stat"><span class="muted">Gols pró</span><b>{team.record.gf}</b></div>
+      <div class="stat"><span class="muted">Gols contra</span><b>{team.record.ga}</b></div>
+      <div class="stat"><span class="muted">V-D-PRO</span><b>{recordLabel(team)}</b></div>
     </div>
   </section>
 
