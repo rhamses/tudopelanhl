@@ -1,0 +1,25 @@
+---
+import { gameRecaps, games, roundDate, teamBySlug } from "../data/mock";
+
+const stories = games.map((game) => ({
+  game,
+  away: teamBySlug(game.away)!,
+  home: teamBySlug(game.home)!,
+  label: gameRecaps[game.id] ?? `${teamBySlug(game.away)!.short} x ${teamBySlug(game.home)!.short}`,
+}));
+---
+<section class="recap-stories" aria-label="Recaps da rodada">
+  <p class="recap-stories-date">{roundDate.stories}</p>
+  <div class="recap-stories-track">
+    {stories.map(({ game, away, home, label }) => (
+      <a class="recap-story" href={`/jogos/${game.id}`}>
+        <span class="recap-badge" style={`--away:${away.color}; --home:${home.color}`}>
+          <span>{away.short}</span>
+          <span>{home.short}</span>
+        </span>
+        <span class="recap-post">POST</span>
+        <span class="recap-label">{label}</span>
+      </a>
+    ))}
+  </div>
+</section>

@@ -1,9 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import HomeGameCard from "../components/HomeGameCard.astro";
+import RecapStories from "../components/RecapStories.astro";
+import ScoreStrip from "../components/ScoreStrip.astro";
 import { games, homeLead, homeStories, homeVideos, roundNotes } from "../data/mock";
 ---
 <Base title="Rodada">
+  <ScoreStrip slot="below-header" />
   <div class="home-mag">
     <p class="banner mag-banner">Mockup com dados fictícios. Fotos e vídeos são placeholders. Nenhum número aqui vem da NHL, da AHL ou da ECHL.</p>
 
@@ -19,6 +22,8 @@ import { games, homeLead, homeStories, homeVideos, roundNotes } from "../data/mo
         </p>
       </div>
     </a>
+
+    <RecapStories />
 
     <section class="mag-block">
       <p class="kicker">Nesta rodada</p>

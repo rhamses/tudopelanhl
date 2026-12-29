@@ -1,0 +1,35 @@
+---
+import { gameStripStatus, games, roundDate, teamBySlug } from "../data/mock";
+
+const items = games.map((game) => ({
+  game,
+  away: teamBySlug(game.away)!,
+  home: teamBySlug(game.home)!,
+  status: gameStripStatus(game),
+}));
+---
+<section class="score-strip" aria-label="Jogos da rodada" x-data>
+  <div class="score-strip-inner">
+    <div class="score-strip-date">
+      <span>{roundDate.strip}</span>
+      <small>Brasília</small>
+    </div>
+    <button class="score-strip-arrow" type="button" aria-label="Jogos anteriores" @click="$refs.track.scrollBy({ left: -220, behavior: 'smooth' })">‹</button>
+    <div class="score-strip-track" x-ref="track">
+      {items.map(({ game, away, home, status }) => (
+        <a class="score-cell" href={`/jogos/${game.id}`}>
+          <span class={`score-cell-status ${game.status === "ao-vivo" ? "live" : ""}`}>{status}</span>
+          <span class="score-cell-row">
+            <b>{away.short}</b>
+            <span>{game.awayScore ?? ""}</span>
+          </span>
+          <span class="score-cell-row">
+            <b>{home.short}</b>
+            <span>{game.homeScore ?? ""}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <button class="score-strip-arrow" type="button" aria-label="Próximos jogos" @click="$refs.track.scrollBy({ left: 220, behavior: 'smooth' })">›</button>
+  </div>
+</section>

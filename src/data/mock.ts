@@ -944,6 +944,35 @@ export const homeStories = [
   },
 ];
 
+export const roundDate = {
+  strip: "TER 29 DEZ",
+  stories: "29 de dezembro",
+};
+
+export function gameStripStatus(game: Game) {
+  switch (game.status) {
+    case "final":
+      return "FINAL";
+    case "ao-vivo":
+      return "AO VIVO";
+    case "agendado":
+      return game.timeBrasilia;
+    default: {
+      const exhaustive: never = game.status;
+      return exhaustive;
+    }
+  }
+}
+
+export const gameRecaps: Record<string, string> = {
+  "nhl-101": "Lobos 4, Falcões 2",
+  "nhl-102": "Relâmpagos 2, Corvos 2",
+  "nhl-103": "Furacão x Mineradores",
+  "nhl-104": "Ondas x Vulcões",
+  "ahl-201": "Filhotes 3, Garras 1",
+  "echl-301": "Crias x Gelo do Sul",
+};
+
 export const homeVideos = [
   {
     kind: "Highlights",
