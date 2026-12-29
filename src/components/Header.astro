@@ -1,0 +1,106 @@
+---
+import { divisions } from "../data/mock";
+
+const nhl = divisions.filter((d) => d.league === "nhl");
+const ahl = divisions.filter((d) => d.league === "ahl");
+const echl = divisions.filter((d) => d.league === "echl");
+---
+<header class="site-header" x-data="{ menu: false, mega: null }">
+  <div class="wrap header-row">
+    <button class="menu-btn" type="button" @click="menu = !menu; mega = null" aria-label="Abrir menu">Menu</button>
+    <a class="brand" href="/">
+      <span class="brand-mark">TP</span>
+      <span>Tudo Pela NHL</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Principal">
+      <a href="/">Rodada</a>
+      <button class="menu-link" type="button" @click="mega = mega === 'nhl' ? null : 'nhl'">NHL</button>
+      <button class="menu-link" type="button" @click="mega = mega === 'ahl' ? null : 'ahl'">AHL</button>
+      <button class="menu-link" type="button" @click="mega = mega === 'echl' ? null : 'echl'">ECHL</button>
+      <a href="/aprenda">Aprenda</a>
+      <a href="/dados">Dados</a>
+    </nav>
+    <div class="search-box">
+      <input
+        type="search"
+        name="q"
+        placeholder="Buscar time ou jogador"
+        hx-get="/partials/busca"
+        hx-trigger="keyup changed delay:200ms, search"
+        hx-target="#busca-resultados"
+        autocomplete="off"
+      />
+      <div id="busca-resultados" class="search-results"></div>
+    </div>
+  </div>
+
+  <div class="mega" :class="{ open: mega === 'nhl' }" id="mega-nhl">
+    <div class="wrap mega-grid">
+      {nhl.map((division) => (
+        <div>
+          <h3><a href={`/nhl/${division.slug}`}>{division.name}</a></h3>
+          <small>Conferência {division.conference}</small>
+          <div
+            hx-get={`/partials/divisao/nhl/${division.slug}`}
+            hx-trigger="revealed"
+            hx-swap="innerHTML"
+          >
+            <span class="muted">Carregando times…</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mega" :class="{ open: mega === 'ahl' }">
+    <div class="wrap mega-grid">
+      {ahl.map((division) => (
+        <div>
+          <h3><a href={`/ahl/${division.slug}`}>{division.name}</a></h3>
+          <small>Conferência {division.conference}</small>
+          <div hx-get={`/partials/divisao/ahl/${division.slug}`} hx-trigger="revealed" hx-swap="innerHTML">
+            <span class="muted">Carregando times…</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mega" :class="{ open: mega === 'echl' }">
+    <div class="wrap mega-grid">
+      {echl.map((division) => (
+        <div>
+          <h3><a href={`/echl/${division.slug}`}>{division.name}</a></h3>
+          <small>Conferência {division.conference}</small>
+          <div hx-get={`/partials/divisao/echl/${division.slug}`} hx-trigger="revealed" hx-swap="innerHTML">
+            <span class="muted">Carregando times…</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mobile-panel wrap" :class="{ open: menu }">
+    <a href="/">Rodada</a>
+    <details>
+      <summary>NHL</summary>
+      {nhl.map((division) => (
+        <a href={`/nhl/${division.slug}`}>{division.name}</a>
+      ))}
+    </details>
+    <details>
+      <summary>AHL</summary>
+      {ahl.map((division) => (
+        <a href={`/ahl/${division.slug}`}>{division.name}</a>
+      ))}
+    </details>
+    <details>
+      <summary>ECHL</summary>
+      {echl.map((division) => (
+        <a href={`/echl/${division.slug}`}>{division.name}</a>
+      ))}
+    </details>
+    <a href="/aprenda">Aprenda</a>
+    <a href="/dados">Dados</a>
+  </div>
+</header>

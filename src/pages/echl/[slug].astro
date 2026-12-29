@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import { divisionBy, recordLabel, teamsInDivision } from "../../data/mock";
+
+const slug = Astro.params.slug ?? "";
+const division = divisionBy("echl", slug);
+if (!division) {
+  return Astro.redirect("/echl");
+}
+const list = teamsInDivision("echl", slug);
+---
+<Base title={`ECHL · ${division.name}`}>
+  <section class="page-head">
+    <p class="kicker">ECHL · Conferência {division.conference}</p>
+    <h1>Divisão {division.name}</h1>
+  </section>
+  <section class="grid-cards">
+    {list.map((team) => (
+      <a class="card" href={`/times/${team.slug}`}>
+        <p class="kicker">{team.city}</p>
+        <h2>{team.name}</h2>
+        <p>Recorde {recordLabel(team)} · {team.record.pts} pts</p>
+      </a>
+    ))}
+  </section>
+</Base>

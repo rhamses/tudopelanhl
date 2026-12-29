@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { leagueName, teams } from "../data/mock";
+---
+<Base title="Arenas">
+  <section class="page-head">
+    <p class="kicker">Rodapé</p>
+    <h1>Arenas</h1>
+    <p class="lead">A arena vive na ficha do time. Esta lista só aponta o caminho.</p>
+  </section>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Arena</th><th>Cidade</th><th>Time</th><th>Liga</th></tr></thead>
+      <tbody>
+        {teams.map((team) => (
+          <tr>
+            <td>{team.arena}</td>
+            <td>{team.city}</td>
+            <td><a href={`/times/${team.slug}`}>{team.name}</a></td>
+            <td>{leagueName(team.league)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

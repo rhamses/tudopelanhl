@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+import { gameById, playerBySlug, teamBySlug } from "../../data/mock";
+
+const game = gameById(Astro.params.id ?? "");
+if (!game) {
+  return Astro.redirect("/");
+}
+const home = teamBySlug(game.home)!;
+const away = teamBySlug(game.away)!;
+const score =
+  game.homeScore === null || game.awayScore === null
+    ? `Início às ${game.timeBrasilia}`
+    : `${game.awayScore} × ${game.homeScore}`;
+const sides = [away, home].map((team) => ({
+  team,
+  lineup: team.lineup.map((line) => ({
+    group: line.group,
+    players: line.players.map((slug) => playerBySlug(slug)).filter((player) => player !== undefined),
+  })),
+}));
+---
+<Base title={`${away.short} × ${home.short}`}>
+  <section class="page-head">
+    <p class="kicker">{game.league.toUpperCase()} · {game.timeBrasilia} (Brasília)</p>
+    <h1>{away.name} × {home.name}</h1>
+    <p class="lead">{score} · {game.arena}</p>
+  </section>
+  <section class="stat-row">
+    <a class="stat" href={`/times/${away.slug}`}><span class="muted">Visitante</span><b>{away.name}</b></a>
+    <a class="stat" href={`/times/${home.slug}`}><span class="muted">Mandante</span><b>{home.name}</b></a>
+    <div class="stat"><span class="muted">Arena</span><b>{game.arena}</b></div>
+  </section>
+  {game.lineup && (
+    <section class="section">
+      <h2>Formação</h2>
+      <div class="grid-cards">
+        {sides.map((side) => (
+          <article class="card">
+            <h3><a href={`/times/${side.team.slug}`}>{side.team.name}</a></h3>
+            {side.lineup.map((line) => (
+              <p>
+                <strong>{line.group}: </strong>
+                {line.players.map((player) => (
+                  <a href={`/jogadores/${player.slug}`}>{player.name} </a>
+                ))}
+              </p>
+            ))}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

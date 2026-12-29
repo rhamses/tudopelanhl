@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import GameCard from "../components/GameCard.astro";
+import { games, roundNotes } from "../data/mock";
+---
+<Base title="Rodada">
+  <section class="hero">
+    <p class="kicker">Rodada atual</p>
+    <h1>Jogos de hoje</h1>
+    <p class="lead">Horário de Brasília. Placar quando o jogo acabou ou está ao vivo; hora de início quando ainda não começou.</p>
+    <p class="banner">Mockup com dados fictícios. Nenhum número aqui vem da NHL, da AHL ou da ECHL.</p>
+  </section>
+
+  <div class="filters" x-data>
+    <button class="active" type="button" hx-get="/partials/rodada?liga=todas" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">Todas</button>
+    <button type="button" hx-get="/partials/rodada?liga=nhl" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">NHL</button>
+    <button type="button" hx-get="/partials/rodada?liga=ahl" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">AHL</button>
+    <button type="button" hx-get="/partials/rodada?liga=echl" hx-target="#lista-jogos" hx-swap="innerHTML" @click="$el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active')); $el.classList.add('active')">ECHL</button>
+  </div>
+
+  <section id="lista-jogos" class="grid-games">
+    {games.map((game) => <GameCard game={game} />)}
+  </section>
+
+  <section>
+    <p class="kicker">Nesta rodada</p>
+    <h2>O que aconteceu</h2>
+    <div class="notes">
+      {roundNotes.map((note) => (
+        <a class="note" href={note.href}>
+          <strong>{note.title}</strong>
+          <div class="muted">{note.body}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

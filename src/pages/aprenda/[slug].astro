@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import { aprenda } from "../../data/mock";
+
+const item = aprenda.find((entry) => entry.slug === Astro.params.slug);
+if (!item) {
+  return Astro.redirect("/aprenda");
+}
+---
+<Base title={item.title}>
+  <section class="page-head">
+    <p class="kicker">Aprenda · {item.duration}</p>
+    <h1>{item.title}</h1>
+    <p class="lead">{item.summary}</p>
+  </section>
+  <div class="video-ph">Bloco de vídeo placeholder</div>
+  <section class="section">
+    <h2>Texto de apoio</h2>
+    <p>{item.body}</p>
+    <p><a href="/aprenda">Voltar à prateleira</a></p>
+  </section>
+</Base>
