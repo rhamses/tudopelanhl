@@ -1,8 +1,8 @@
 ---
-import GameCard from "../../components/GameCard.astro";
+import HomeGameCard from "../../components/HomeGameCard.astro";
 import { games, type LeagueId } from "../../data/mock";
 
 const liga = (Astro.url.searchParams.get("liga") ?? "todas") as LeagueId | "todas";
 const list = liga === "todas" ? games : games.filter((game) => game.league === liga);
 ---
-{list.map((game) => <GameCard game={game} />)}
+{list.map((game) => <HomeGameCard game={game} />)}

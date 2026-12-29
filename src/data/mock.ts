@@ -889,6 +889,80 @@ export const roundNotes = [
   },
 ];
 
+export const gamePhotos: Record<string, { src: string; alt: string }> = {
+  "nhl-101": { src: "/mock/lead-jogo.jpg", alt: "Foto fictícia do jogo entre Lobos e Falcões no Cais" },
+  "nhl-102": { src: "/mock/arena-cais.jpg", alt: "Foto fictícia da arena durante Relâmpagos e Corvos" },
+  "nhl-103": { src: "/mock/faceoff.jpg", alt: "Foto fictícia de faceoff antes de Furacão e Mineradores" },
+  "nhl-104": { src: "/mock/detalhe-patins.jpg", alt: "Foto fictícia de patins no gelo para Ondas e Vulcões" },
+  "ahl-201": { src: "/mock/goleiro.jpg", alt: "Foto fictícia do goleiro no jogo da AHL" },
+  "echl-301": { src: "/mock/arena-forum.jpg", alt: "Foto fictícia da arena vazia antes do jogo da ECHL" },
+};
+
+export const homeLead = {
+  kicker: "Capa da rodada",
+  title: "Lobos fecham 4 a 2 no Cais",
+  dek: "Rafael Norte marcou duas vezes. Placar final, 16:00 no horário de Brasília.",
+  href: "/jogos/nhl-101",
+  image: "/mock/lead-jogo.jpg",
+  imageAlt: "Foto fictícia de dois jogadores disputando o puck no jogo de capa",
+  score: "2–4",
+  meta: "NHL · Final · 16:00 Brasília · Arena do Cais",
+};
+
+export const homeStories = [
+  {
+    kicker: "Ao vivo",
+    title: "Relâmpagos e Corvos, 2 a 2",
+    dek: "2º período no Fórum Relâmpago. Horário de Brasília.",
+    href: "/jogos/nhl-102",
+    image: "/mock/arena-cais.jpg",
+    imageAlt: "Foto fictícia da arena lotada no jogo ao vivo",
+  },
+  {
+    kicker: "Jogador",
+    title: "Rafael Norte decide no Cais",
+    dek: "Dois gols no mockup desta rodada. Camisa 19 dos Lobos.",
+    href: "/jogadores/rafael-norte",
+    image: "/mock/retrato-rafael.jpg",
+    imageAlt: "Retrato fictício de Rafael Norte",
+  },
+  {
+    kicker: "Líder",
+    title: "Sofia Vento segue na frente",
+    dek: "14 gols fictícios na temporada. Retrato de capa da pontuação.",
+    href: "/jogadores/sofia-vento",
+    image: "/mock/retrato-sofia.jpg",
+    imageAlt: "Retrato fictício de Sofia Vento",
+  },
+  {
+    kicker: "AHL",
+    title: "Filhotes vencem as Garras",
+    dek: "3 a 1 no Cais Menor. Final às 19:00, horário de Brasília.",
+    href: "/jogos/ahl-201",
+    image: "/mock/goleiro.jpg",
+    imageAlt: "Foto fictícia do goleiro no jogo da AHL",
+  },
+];
+
+export const homeVideos = [
+  {
+    kind: "Highlights",
+    title: "Os gols dos Lobos no Cais",
+    duration: "1:12",
+    href: "/jogos/nhl-101",
+    image: "/mock/highlight.jpg",
+    imageAlt: "Still fictício do highlight do gol dos Lobos",
+  },
+  {
+    kind: "Para começar",
+    title: "O rinque em 4 minutos",
+    duration: "4:00",
+    href: "/aprenda/o-rinque",
+    image: "/mock/rinque.jpg",
+    imageAlt: "Still fictício do vídeo iniciante sobre o rinque",
+  },
+];
+
 export const aprenda = [
   {
     slug: "o-rinque",
